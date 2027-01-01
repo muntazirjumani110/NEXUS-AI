@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+const ml=fs.readFileSync(new URL('../src/MLPrediction.jsx',import.meta.url),'utf8');
+const face=fs.readFileSync(new URL('../src/FaceAttendance.jsx',import.meta.url),'utf8');
+assert.match(app,/\['mlpredict','ML Prediction',BrainCircuit\]/);
+assert.match(app,/\['admin','teacher'\]\.includes\(current\.role\)&&<MLPrediction/);
+assert.match(app,/page==='face'/);
+assert.match(app,/onConfirmed=\{\(id,/);
+assert.match(app, /\['student','parent'\]\.includes\(current\.role\)/);
+assert.match(ml, /synthetic \(made-up\)/);
+assert.match(face, /Teacher Confirm & Mark/);
+assert.match(face, /Consenting adult volunteer only/);
+console.log('PASS: Step10 staff ML/DL views, consent, manual face confirmation, student/parent reports preserved.');

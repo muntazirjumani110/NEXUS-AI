@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {GENDER_OPTIONS,validDateOfBirth} from '../src/student-profile.js';
+const form=fs.readFileSync(new URL('../src/Step8.jsx',import.meta.url),'utf8');
+const face=fs.readFileSync(new URL('../src/FaceAttendance.jsx',import.meta.url),'utf8');
+const engine=fs.readFileSync(new URL('../ai-backend/face_engine.py',import.meta.url),'utf8');
+assert.deepEqual(GENDER_OPTIONS,['Male','Female','Other','Prefer not to say']);
+assert.equal(validDateOfBirth('2010-12-13','2026-12-15'),true);
+assert.equal(validDateOfBirth('2024-02-29','2026-12-15'),true);
+for(const x of ['2025-02-29','1900-02-30','2027-01-01','1899-12-31','2000-13-01',''])assert.equal(validDateOfBirth(x,'2026-12-15'),false,x);
+for(const marker of ["<label>Gender *","<label>Date of birth *","gender:form.gender,dateOfBirth:form.dateOfBirth","GENDER_OPTIONS.includes(form.gender)","validDateOfBirth(form.dateOfBirth)"])assert.ok(form.includes(marker),marker);
+assert.ok(face.includes("body.append('student_id',targetRoll)") && face.includes('targetRoll=editRoll||students.find(s=>s.id===studentId)?.rollNumber||studentId'), 'use selected or locked roll number');
+assert.ok(face.includes('s.rollNumber===result.candidate_id'), 'map roll to student internal ID');
+assert.ok(face.includes('accept="image/jpeg,image/png,image/webp"'), 'photo upload');
+assert.ok(engine.includes('anti_spoofing=False'), 'unverified anti-spoofing is NOT represented as validated');
+assert.ok(face.includes('Liveness is unverified'), 'warn that photo or video spoofing is still possible');
+console.log('PASS: Gender and DOB signup, validation, privacy handling, roll number mapping, photo input, and explicit liveness limitations.');

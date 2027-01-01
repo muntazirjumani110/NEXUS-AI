@@ -1,0 +1,45 @@
+STEP 18 WALK-THROUGH + AI STUDIO: Use WALKTHROUGH.md and SETUP-WALK.cmd first. The older notes below apply to Classic only. Do not start two copies of Vite.
+
+STEP 17 CONTINUOUS | Local consenting adult demo only
+If already running Step 17 Studio, back up src/FaceAttendance.jsx and replace only that file. Restart Vite and refresh. For Step 16 use the complete new project in a separate folder (see below).
+Select consent, start camera and Start Full Auto Attendance. For fastest mode leave Random movement unchecked. Review alerts manually. Known flagged identities stay on hold only until leaving or reloading the page. Pause before Identify Once. Stop and consent withdrawal still end scanning.
+Run node test-continuous.mjs with Node 22 for a simulated handler test. No live hardware or model verification.
+ 
+For AI Studio use AI-STUDIO.txt first. It starts Vite for you.
+NEXUS AI | Step 17 Fast Face + Frame Checks | Complete Windows project
+Is folder mein update pehle se hai. Alag patch ki zaroorat nahi.
+
+1. Purana project backup rakhein. Dono purane servers stop karein. Extract into a NEW folder.
+Existing enrollments are local. If you have consent to keep your adult demo samples, with both servers stopped copy the old ai-backend/private_demo folder into the new ai-backend before starting. Do not overwrite another database or upload it. For browser data use the same browser profile and localhost port. Preserve your private Tailscale configuration separately.
+
+2. Open nexus-ai in VS Code. Node.js 22 LTS and Python 3.11 recommended.
+PowerShell terminal 1 in nexus-ai:
+cd ai-backend
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt -r requirements-dl-optional.txt
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+
+PowerShell terminal 2 in nexus-ai:
+npm.cmd install
+npm.cmd run dev -- --port 5173 --strictPort
+
+Open http://localhost:5173 and choose Admin > Live Face Attendance.
+Dependencies and model weights require internet on first setup. FaceNet512 recognition needs DeepFace. For optional YuNet see STEP-14-FAST-FACE-FIX.md. For phone pairing see STEP-16-MOBILE-QR-UNDO.md. Keep the demo private.
+
+Use the private Face admin key in the interactive terminal. It changes on restart. If no key appears, set NEXUS_FACE_ADMIN_KEY to a private random ASCII string of 24+ characters in that terminal before starting. Keep the key and console private.
+3. Refresh. Use Admin > Live Face Attendance. Enter the key in Face admin key. Under Enrolled Face Records, Edit locks the roll for adding a sample or replacing all with 2-5 images. Finish editing to change students. Delete confirms removal of ALL face templates for one roll only. No undo. Pause other devices before edits. No profile or attendance removal.
+4. Preview ms measures one preview request including capture, server and network. Target 120 ms between starts when possible. First recognition scheduled after 35 ms once stable. Two strong matches still require 900 ms separation. These are scheduling delays, not guaranteed response times.
+Local adult volunteer demo only. Browser roles are simulated. The server authorizes enrollment writes by private key possession, not verified school accounts. Keep local and private. No reliable spoof prevention. No real student biometrics.
+
+STEP 17 | Quick upgrade from working Step 16
+Back up your project and stop both servers. Copy only the files below into the matching folders of your existing project, keeping .venv, private_demo, models, vite.config.js and other local settings intact. Merge any personal edits first.
+  src/FaceAttendance.jsx
+  src/step17.js
+  ai-backend/api.py
+  ai-backend/face_engine.py
+  ai-backend/face_detector.py
+Restart both servers as usual. No new packages required for this upgrade.
+
+Fast mode is the default. Use Edit > Add Next Face Photo for a second distinct, clear consenting adult sample if Samples shows 1. Two strong scans and two samples are required. Leave Random movement unchecked for speed. It can be enabled before starting for a random up/down and return challenge with up to 5.5 seconds to respond.
+Try a frozen feed, a short looping clip, a moving photo, and a real volunteer. Insufficient or repeated frames and incomplete challenges require review. The lightweight preview check can miss replays and can flag a still person. Verify in person. Do not use for official attendance. Duplicate prevention applies to the same local browser data and date only.
+Compare ten warm scans under the same lighting. Preview and request times include transport. Detect includes image decoding and crop. FaceNet measures embedding. Match includes database lookup and any legacy fallback. Request time excludes waiting between scans.

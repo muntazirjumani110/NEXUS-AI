@@ -1,0 +1,2 @@
+# Staging migration references
+These are previously prepared reference patches/templates, not an authoritative full database schema or an ordered migration sequence. Review against a fresh isolated Supabase project before use. The Google Apps Script and SQL templates intentionally use placeholders; never commit live queue credentials. The current laptop-sourced SQL is in the migration-review and Step25_3_Package directories. Do not run these against the existing live system.

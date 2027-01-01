@@ -1,0 +1,315 @@
+/* NEXUS AI design system: orange/navy branding, responsive screens aur print style.
+   Roman Urdu: CSS browser mein website ka look control karti hai, app logic nahi. */
+/* Global fonts, colors, base element styling. */
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172840;background:#f4f6fa;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+/* Main layout: left sidebar aur right content area. */
+.app{display:flex;min-height:100vh}
+/* Navigation sidebar aur NEXUS AI branding. */
+.sidebar{width:252px;position:fixed;inset:0 auto 0 0;background:#14243a;color:white;padding:23px 15px;display:flex;flex-direction:column;z-index:9;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;margin:2px 6px 35px}
+.brand-mark{width:44px;height:44px;border-radius:13px;background:#f47b20;display:grid;place-items:center}
+.brand strong{font-size:22px;letter-spacing:-.6px}
+.brand em{font-style:normal;color:#ff9a4d}
+.brand small,.sidebar-bottom small{display:block;color:#9db0c5;font-size:10px;letter-spacing:1px;margin-top:4px}
+.nav-label{font-size:10px;color:#6f849e;letter-spacing:1.3px;margin:0 15px 12px}
+.sidebar nav{display:grid;gap:3px}
+.nav-link{display:flex;align-items:center;gap:13px;padding:12px 14px;border:0;background:transparent;color:#b7c5d4;text-align:left;border-radius:9px;font-size:13px}
+.nav-link:hover,.nav-link.active{background:#293e57;color:white}
+.nav-link.active{border-left:3px solid #f47b20}
+.nav-link.active svg{color:#f47b20}
+.sidebar-bottom{display:flex;gap:10px;align-items:center;margin-top:auto;border-top:1px solid #304157;padding:21px 6px 3px;font-size:12px}
+.profile-letter,.avatar{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:10px;background:#ffecde;color:#eb7420;font-weight:800}
+.main{margin-left:252px;flex:1;min-width:0}
+/* Top navigation bar aur demo-account selector. */
+.topbar{height:76px;background:white;border-bottom:1px solid #e7ebef;padding:0 35px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar strong{display:block}
+.top-sub{font-size:11px;color:#8290a3}
+.top-actions{display:flex;gap:18px;align-items:center}
+.top-actions select{max-width:220px;font-size:12px;padding:10px;background:#f4f6fa;border:1px solid #dce2e8;border-radius:9px}
+.demo-tag{font-size:10px;letter-spacing:1px;color:#d2691c;font-weight:700}
+.content{max-width:1280px;padding:30px 34px;margin:auto}
+/* Welcome/banner section in dark navy theme. */
+.hero{background:linear-gradient(115deg,#14243a 0%,#1c3453 80%);border-radius:18px;padding:31px 38px;display:flex;justify-content:space-between;align-items:center;color:white;overflow:hidden;margin-bottom:22px}
+.hero h1{font-size:27px;margin:12px 0 6px}
+.hero p{font-size:13px;color:#b7c8da}
+.eyebrow{letter-spacing:1.6px;font-size:10px;color:#ffac69;font-weight:800}
+.hero-glow{color:#f47b20;filter:drop-shadow(0 0 30px #f47b20);opacity:.85}
+/* Dashboard ke statistics cards. */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:21px}
+.metric{background:white;border:1px solid #e7ebef;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.metric svg{color:#f47b20}
+.metric strong{font-size:29px;letter-spacing:-1px}
+.metric span{font-size:12px;color:#788697}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* Reusable white panels, records aur tables. */
+.panel{min-width:0;background:white;border:1px solid #e7ebef;border-radius:14px;padding:23px;margin-bottom:20px;box-shadow:0 2px 13px #10243b06}
+.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px}
+.panel h2{font-size:16px;margin:0}
+.panel h3{font-size:14px}
+.muted{color:#788697}
+.small{font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:8px;background:#fff0e5;color:#c76b21;font-size:11px;font-weight:700;white-space:nowrap}
+/* Dashboard quick-action button layout. */
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.quick{background:#f7f9fc;border:1px solid #edf0f4;border-radius:12px;padding:20px 12px;text-align:left;display:flex;flex-direction:column;gap:11px;color:#172840;font-weight:650;font-size:12px}
+.quick svg{color:#f47b20}
+.quick:hover,.exam-card:hover{border-color:#f47b20}
+.record{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #edf0f4;font-size:12px}
+.record svg{color:#f47b20;flex:none}
+.record span{flex:1}
+.record small{display:block;color:#8493a4;margin-top:4px}
+.record:last-child{border:0}
+.steps{display:flex;flex-wrap:wrap;gap:10px}
+.steps span{padding:13px;background:#f5f7fa;border-radius:8px;font-size:12px;font-weight:650}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:12px}
+th{background:#f6f8fa;color:#768498;font-size:11px}
+th,td{padding:13px 10px;border-bottom:1px solid #edf0f4}
+td .avatar{width:27px;height:27px;font-size:11px;margin-right:10px}
+.inline-form,.button-row{display:flex;align-items:center;gap:9px;margin-top:19px;flex-wrap:wrap}
+.inline-form input{flex:1;min-width:150px}
+input:not([type=radio]),select{padding:11px 12px;border:1px solid #dbe2e9;border-radius:8px;background:white;min-width:0;color:#172840}
+input:focus,select:focus{outline:2px solid #f47b2066}
+.btn{display:inline-flex;gap:7px;align-items:center;justify-content:center;background:#f47b20;border:1px solid #f47b20;border-radius:9px;color:white;font-size:12px;font-weight:750;padding:11px 15px}
+.btn:hover{background:#de6912}
+.btn.secondary{background:white;color:#14243a;border-color:#dbe2e9}
+.btn.block{width:100%;margin:10px 0}
+.full-input{width:100%;margin:6px 0 12px}
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;background:#f6f8fb;border-radius:12px;overflow-wrap:anywhere}
+.qr-box img{width:210px;max-width:100%}
+.qr-box span{font-size:11px;color:#748396}
+.callout{padding:13px 16px;background:#fff6ee;border-left:3px solid #f47b20;border-radius:7px;color:#8b5c3d;font-size:12px;line-height:1.55}
+/* Exam cards, questions, choices aur results ka layout. */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}
+.exam-card{border:1px solid #e3e9ef;border-radius:12px;padding:19px}
+.exam-card p{font-size:12px}
+.exam-card h3{font-size:15px}
+.question{border:1px solid #e9edf1;border-radius:12px;padding:17px;margin:17px 0}
+.question h3{margin-top:0}
+.option{display:flex;align-items:center;gap:10px;border:1px solid #edf0f4;padding:12px;margin:8px 0;border-radius:8px;font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid label{display:grid;gap:6px;font-size:12px;color:#677589}
+.answer-row{display:flex;gap:10px;align-items:center;margin:8px 0}
+.answer-row label{font-size:11px;min-width:74px;display:flex;align-items:center;gap:4px}
+.answer-row input:not([type=radio]){flex:1}
+.result{border-radius:10px;padding:5px 10px;font-weight:800;font-size:10px}
+.pass{color:#178855;background:#e6f8ef}
+.fail{color:#b93434;background:#fff0f0}
+/* Attendance and exam analytics bars. */
+.bar-chart{display:grid;gap:18px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 45px;gap:12px;align-items:center;font-size:12px}
+.track{height:12px;border-radius:9px;background:#edf1f5;overflow:hidden}
+.track div{height:100%;border-radius:9px;background:#f47b20}
+/* Offline chatbot message bubbles. */
+.chat{min-height:260px;max-height:410px;overflow-y:auto;padding:14px;background:#f6f8fb;border-radius:12px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:80%;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.5}
+.bubble.bot{background:white;align-self:flex-start}
+.bubble.user{background:#f47b20;color:white;align-self:flex-end}
+/* Live camera preview panel. */
+.camera-box{height:315px;background:#12243a;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.camera-box video{width:100%;height:100%;object-fit:contain}
+.camera-empty{display:grid;place-items:center;gap:14px;color:#91a3b6}
+.danger-btn{border:1px solid #f3b3b3;background:#fff0f0;color:#bd3131;border-radius:8px;padding:11px 15px}
+footer{text-align:center;color:#8793a0;font-size:11px;padding:18px}
+/* Temporary alert notification styles. */
+.toast{position:fixed;bottom:20px;right:20px;display:flex;gap:9px;align-items:center;padding:15px 18px;border-radius:12px;background:#163c30;color:white;box-shadow:0 12px 35px #0002;z-index:30;font-size:13px}
+.mobile-menu{display:none;background:none;border:0}
+.overlay{display:none}
+/* Tablet screen ke liye responsive columns. */
+@media(max-width:1024px){.metrics{grid-template-columns:repeat(2,1fr)}
+.two-col{grid-template-columns:1fr}
+}
+/* Phone screen ke liye responsive sidebar aur cards. */
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .2s}
+.sidebar.open{transform:translateX(0)}
+.overlay{display:block;position:fixed;inset:0;background:#0006;z-index:8}
+.main{margin-left:0}
+.mobile-menu{display:block}
+.topbar{padding:0 16px}
+.top-sub,.demo-tag{display:none}
+.top-actions select{max-width:145px}
+.content{padding:18px 13px}
+.hero{padding:24px 20px}
+.hero h1{font-size:21px}
+.hero-glow{display:none}
+.metrics{gap:8px}
+.metric{padding:15px}
+.metric strong{font-size:22px}
+.two-col{gap:0}
+.panel{padding:16px}
+.form-grid{grid-template-columns:1fr}
+.bar-row{grid-template-columns:85px 1fr 38px}
+.button-row{align-items:stretch}
+}
+/* Printing ke waqt unnecessary controls hide karta hai. */
+@media print{.sidebar,.topbar,.hero,.btn,.inline-form,.danger-btn,.toast,.panel:not(:has(table)){display:none!important}
+.main{margin:0}
+.content{padding:0}
+.panel{border:0;box-shadow:none}
+body{background:white}
+}
+
+
+/* Student Management upgrade: registration, avatars, search and action buttons. */
+.student-form{margin-top:14px}
+.student-form input,.student-form select{width:100%}
+.photo-preview{display:flex;align-items:center;gap:12px;min-height:75px;color:#788697;font-size:12px}
+.photo-preview img{height:68px;width:68px;object-fit:cover;border-radius:13px;border:1px solid #e2e7ed}
+.search-row{display:flex;gap:9px;align-items:center;border:1px solid #dbe2e9;border-radius:10px;padding:0 12px;margin-bottom:15px;color:#f47b20}
+.search-row input{border:0;flex:1;width:100%;outline:none!important}
+.student-cell{display:flex;align-items:center;gap:9px}.student-cell strong{font-size:12px}.student-cell small,.table-sub{display:block;color:#8593a4;margin-top:5px;font-size:10px}
+.student-avatar{width:30px;height:30px;object-fit:cover;border-radius:9px}
+.row-actions{display:flex;gap:5px}.mini-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #dce4eb;background:#fff;border-radius:7px;padding:7px 9px;font-size:11px;color:#293e57;white-space:nowrap}.mini-btn:hover{border-color:#f47b20}.mini-btn.danger{color:#a83232}
+.form-error{color:#b93434;font-size:12px}
+
+/* STEP 3: QR camera preview aur attendance reporting screen ka responsive design. */
+.qr-scanner{display:flex;flex-direction:column;gap:10px}
+.qr-video-frame{height:235px;border-radius:12px;background:#14243a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr-video-frame video{width:100%;height:100%;object-fit:contain}
+.qr-placeholder{color:#d9e3ed;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;text-align:center;font-size:12px}
+.qr-placeholder svg{color:#f47b20}
+.qr-placeholder span{color:#9db0c5}
+.qr-upload{font-size:12px;color:#354960;display:grid;gap:8px;padding:10px;border-radius:9px;background:#f6f8fa}
+.qr-upload input{max-width:100%;font-size:12px}
+.attendance-controls{display:flex;align-items:end;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.attendance-controls>div{flex:1;min-width:180px}
+.attendance-controls .btn{min-height:42px;margin-bottom:12px}
+.control-label{display:block;font-size:12px;color:#6f7e91;margin:0 0 3px}
+.report-filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.report-filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#6f7e91}
+.attendance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.attendance-summary>div{padding:14px;background:#f6f8fa;border-radius:10px;display:flex;flex-direction:column;gap:6px}
+.attendance-summary strong{font-size:21px;color:#14243a}
+.attendance-summary span{font-size:11px;color:#7a8898}
+@media(max-width:560px){.attendance-summary{grid-template-columns:repeat(2,1fr)}.attendance-controls .btn{width:100%}}
+
+/* STEP 5 – MCQ Exam: progress bar, selected answers, question navigation. */
+.exam-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;margin:15px 0 9px;color:#14243a}
+.exam-progress span{color:#708094;font-size:12px}
+.exam-progress-track{height:9px;background:#edf0f4;border-radius:50px;overflow:hidden}
+.exam-progress-track>div{height:100%;background:#f47b20;border-radius:50px;transition:width .2s}
+.option-selected{background:#fff3e8;border-color:#f47b20}
+.exam-navigation{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.question-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.question-pill{width:36px;height:36px;border:1px solid #dce4eb;background:white;border-radius:8px;font-size:13px;cursor:pointer;color:#14243a}
+.question-pill.answered{border-color:#f47b20;background:#fff2e5}
+.question-pill.selected{background:#f47b20;color:white;border-color:#f47b20}
+.question-editor-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:560px){.exam-navigation .btn{flex:1}.exam-progress{flex-direction:column;align-items:flex-start}}
+
+/* STEP 6: Topic-based AI Quiz Maker — same orange/navy design, responsive input layout. */
+.ai-notes-label{display:flex;flex-direction:column;gap:7px;margin:14px 0;font-size:12px;color:#42556b}
+.ai-notes-label textarea{border:1px solid #dce4eb;border-radius:9px;padding:12px;font:inherit;resize:vertical;min-height:72px}
+.ai-error,.ai-success{padding:11px 13px;border-radius:9px;margin:12px 0;font-size:12px}
+.ai-error{color:#932a25;background:#fff0ee;border:1px solid #fad2cc}
+.ai-success{color:#24643e;background:#e9f8ee;border:1px solid #b9e7c8}
+
+/* Roman Urdu: Exam card par edit, draft, publish aur delete ke buttons wrap hotay hain. */
+.exam-card .button-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.exam-card .button-row .btn{font-size:11px;padding:8px 10px}
+.exam-card .exam-delete{color:#b73131;border-color:#efc6c6;background:#fff5f5}
+.exam-card .exam-delete:hover{background:#ffe9e9}
+#nexus-exam-editor{scroll-margin-top:20px}
+
+/* STEP 8: orange/navy portal and role dashboard; all labels are real controls. */
+.step8-entry{min-height:100vh;background:linear-gradient(125deg,#e9eef5,#fff9f3);display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.step8-portal{display:grid;grid-template-columns:0.82fr 1.18fr;max-width:1060px;width:100%;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #17294023}
+.step8-cover{background:linear-gradient(148deg,#15273d,#112035 55%,#2c3343);color:white;padding:48px 38px;display:flex;flex-direction:column;min-height:600px}
+.step8-logo{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-1px;font-weight:900}.step8-logo svg,.step8-logo span{color:#f47b20}
+.step8-cover h1{font-size:38px;line-height:1.16;letter-spacing:-1px;margin:85px 0 20px}.step8-cover p{color:#cad4df;line-height:1.7}
+.step8-pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.step8-pill-row span{border:1px solid #ffffff38;border-radius:20px;padding:7px 12px;font-size:12px}
+.step8-cover-foot{margin-top:auto;font-size:11px;color:#aab8c9}
+.step8-auth-form{padding:35px;max-height:90vh;overflow-y:auto}.step8-auth-form h2{font-size:23px;margin:18px 0 6px}
+.step8-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;border-bottom:1px solid #e5ebf0;padding-bottom:10px}
+.step8-tabs button{font-size:12px;background:transparent;border:0;border-radius:8px;color:#62738a;padding:11px;cursor:pointer}
+.step8-tabs button.selected{background:#fff0e3;color:#bd6015;font-weight:800}
+.step8-auth-form label,.step8-pending label{display:flex;flex-direction:column;font-size:12px;font-weight:650;color:#344960;gap:7px;margin:14px 0}
+.step8-auth-form label input,.step8-auth-form label select,.step8-pending label input{width:100%}
+.step8-auth-form .form-grid label{margin:0}.step8-auth-form .form-grid{margin:18px 0}
+.step8-warning{background:#fff6eb;color:#8e5830;border-left:3px solid #f47b20;border-radius:8px;display:flex;align-items:flex-start;gap:8px;padding:13px;font-size:12px;line-height:1.6;margin-bottom:16px}
+.step8-warning svg{flex-shrink:0}.step8-status{background:#eef7f4;border:1px solid #a9d9c8;color:#23664e;padding:12px;border-radius:9px;font-size:12px}
+.demo-credentials{margin-top:22px;border-top:1px solid #e7ebef;padding-top:16px;font-size:12px;color:#62738a}
+.demo-credentials p{margin:8px 0}.demo-credentials small{display:block;margin-top:13px;line-height:1.5}
+.demo-account-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.demo-account-grid button{border:1px solid #dde5eb;border-radius:8px;background:#fff;color:#34506d;cursor:pointer;text-transform:capitalize;padding:10px 4px;font-size:11px}
+.step8-photo-preview{display:flex;align-items:center;gap:11px;font-size:11px}.step8-photo-preview img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+.step8-pending{background:white;max-width:540px;width:100%;border-radius:18px;padding:36px;box-shadow:0 20px 60px #15283d18;text-align:center}.step8-pending form{text-align:left}
+.step8-role-label{font-size:12px;font-weight:750;color:#334965}
+.step8-stack{display:grid;gap:16px}.step8-request{border:1px solid #e7edf2;border-radius:12px;padding:12px;display:flex;align-items:center;gap:15px;margin:12px 0;flex-wrap:wrap}
+.step8-request>img{width:56px;height:56px;object-fit:cover;border-radius:10px}.step8-request-info{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px}
+.step8-request-info small{font-size:11px;color:#687b8f}.step8-request .button-row{margin:0}
+.step8-invitation{border:1px solid #f9c28d;background:#fff8ed;border-radius:12px;padding:16px;font-size:12px;margin-top:14px;overflow-wrap:anywhere}.step8-invitation .btn{margin:8px 8px 8px 0;text-decoration:none}
+.step8-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step8-summary>div{padding:18px;border:1px solid #e7edf2;border-radius:12px;display:flex;flex-direction:column;gap:7px}.step8-summary strong{font-size:27px;color:#17283d}.step8-summary span{font-size:11px;color:#6c7f90}
+.step8-card-choice{display:grid;gap:5px;font-size:12px;max-width:260px;margin-bottom:15px}
+.step8-print-area{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;padding:25px 10px;background:#f0f3f7;border-radius:12px;margin-top:17px}
+.step8-id-card{width:440px;max-width:100%;aspect-ratio:1.585/1;border-radius:16px;background:#fff;box-shadow:0 15px 30px #15283d29;overflow:hidden;display:flex;flex-direction:column;color:#20334e}
+.step8-id-head{background:#162840;color:white;display:flex;align-items:center;justify-content:space-between;padding:17px 19px;font-weight:900;letter-spacing:.3px}
+.step8-id-head b{color:#f47b20}.step8-school-line{font-size:9px;letter-spacing:1.5px;font-weight:700}
+.step8-id-inner{background:linear-gradient(140deg,#fff,#fff8f0);padding:16px;flex:1}
+.step8-id-top{display:flex;align-items:flex-start;gap:17px}.step8-id-photo{height:110px;width:95px;object-fit:cover;border-radius:9px;border:3px solid #f47b20;background:#eee}
+.step8-id-fallback{display:grid;place-items:center;font-size:44px;color:#73859b}
+.step8-id-fields{min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.step8-id-fields>strong{font-size:19px;line-height:1.1}.step8-id-fields>span{font-size:9px;font-weight:800;color:#cb690e;letter-spacing:2px}.step8-id-fields div{font-size:11px;color:#6d7c90}.step8-id-fields div b{color:#132b49}
+.step8-id-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px;border-top:1px solid #eaecef;padding-top:5px}.step8-id-bottom>div{display:grid;gap:7px}.step8-id-bottom small{color:#7e8996;font-size:9px}.step8-id-bottom strong{color:#f47b20;font-size:12px}
+.step8-id-bottom img{width:88px;height:88px;image-rendering:pixelated}.step8-id-back .step8-id-inner{display:flex;flex-direction:column;gap:5px}.step8-id-back p{font-size:12px;margin:4px 0}.step8-id-back small{font-size:10px;color:#687b8f}
+@media(max-width:850px){.step8-portal{grid-template-columns:1fr}.step8-cover{min-height:170px;padding:24px}.step8-cover h1{font-size:22px;margin:18px 0 4px}.step8-cover-foot{display:none}.step8-auth-form{max-height:none}}
+@media(max-width:520px){.step8-auth-form{padding:17px}.step8-summary{grid-template-columns:1fr 1fr}.step8-role-label{display:none}}
+/* Print only the selected ID card, at actual ISO ID-1 dimensions. */
+@page{size:A4 portrait;margin:12mm}
+@media print{body:has(.step8-print-area) .sidebar,body:has(.step8-print-area) .topbar,body:has(.step8-print-area) .hero,body:has(.step8-print-area) footer,body:has(.step8-print-area) .step8-print-button,body:has(.step8-print-area) .step8-card-choice,body:has(.step8-print-area) .step8-warning,body:has(.step8-print-area) .panel-head,body:has(.step8-print-area) .panel>p{display:none!important}
+body:has(.step8-print-area) .main{margin:0!important}body:has(.step8-print-area) .content{padding:0!important}body:has(.step8-print-area) .panel{display:block!important;border:0;padding:0;box-shadow:none}
+body:has(.step8-print-area) .step8-print-area{display:flex!important;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:10mm!important;background:white!important;padding:0!important;margin:0!important}
+body:has(.step8-print-area) .step8-id-card{width:85.6mm!important;height:54mm!important;max-width:unset!important;aspect-ratio:auto!important;border:1px solid #ddd;box-shadow:none!important;border-radius:1.8mm!important;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body:has(.step8-print-area) .step8-id-head{padding:2.5mm 3mm;font-size:11px}body:has(.step8-print-area) .step8-school-line{font-size:5px}body:has(.step8-print-area) .step8-id-inner{padding:2mm 3mm}body:has(.step8-print-area) .step8-id-photo{width:18mm;height:22mm}body:has(.step8-print-area) .step8-id-fields>strong{font-size:11px}body:has(.step8-print-area) .step8-id-fields div{font-size:7px}body:has(.step8-print-area) .step8-id-bottom{margin-top:1mm}body:has(.step8-print-area) .step8-id-bottom img{width:19mm;height:19mm}body:has(.step8-print-area) .step8-id-bottom strong{font-size:7px}body:has(.step8-print-area) .step8-id-back p{font-size:8px;margin:2px 0}body:has(.step8-print-area) .step8-id-back small{font-size:7px}
+}
+
+/* Step 8: parent record edit form, mobile-friendly on the same approvals panel. */
+.step8-inline-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:650px;padding:12px 0}
+.step8-inline-edit label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#34506d}
+.step8-inline-edit input{max-width:100%;padding:9px;border:1px solid #d8e1e9;border-radius:7px}
+.step8-inline-edit .button-row{align-self:end}
+@media (max-width:650px){.step8-tabs{gap:2px}.step8-tabs button{font-size:11px;padding:7px}}
+
+/* Step 8: Admin request bell and popup. The counter shows actual pending items. */
+.nexus-admin-bell{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid #edccad;border-radius:10px;color:#b65c14;background:#fff8f1;padding:9px 11px;font-weight:800;cursor:pointer}
+.nexus-bell-count{background:#ed7822;color:#fff;font-size:11px;border-radius:8px;padding:2px 6px;min-width:18px;text-align:center}
+.nexus-request-popover{position:fixed;z-index:35;right:22px;top:77px;background:#fff;max-width:min(390px,calc(100vw - 24px));width:350px;border:1px solid #e7d9cc;border-radius:13px;box-shadow:0 16px 45px #17294035;padding:18px;color:#172840}
+.nexus-request-popover-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nexus-request-popover-head button{border:0;background:transparent;color:#69798c;padding:4px}
+.nexus-request-popover p{font-size:12px;color:#586d80;line-height:1.5}
+.nexus-request-popover small{display:block;margin-top:12px;color:#748293;font-size:11px;line-height:1.6}
+.step8-unmatched{margin-top:16px;padding:12px;border:1px solid #ebd0ad;background:#fffaf3;border-radius:10px}
+.step8-unmatched h3{margin-top:2px}
+.step8-student-directory{margin-top:16px;border:1px solid #dce4eb;border-radius:10px;padding:14px}
+.step8-student-directory summary{font-weight:750;cursor:pointer;color:#24405e;font-size:13px}
+.mini-btn.danger{color:#b72c2c;border-color:#efd0cf}
+@media(max-width:650px){.top-actions{gap:7px}.nexus-request-popover{right:12px;top:72px}.nexus-admin-bell{padding:8px}}
+
+/* Step 13 teacher management separated from Admin approval route. */
+.nexus-only-teachers > :not(.nexus-teacher-area){display:none}
+.nexus-accounts-general > .nexus-teacher-area{display:none}
+.nexus-teacher-area{display:grid;gap:18px}
+
+/* Step 16: Android/iPhone browser camera pairing, mobile-first controls. */
+.step16-panel h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step16-panel .step10-label{display:grid;gap:6px;font-size:13px;margin:15px 0}
+.step16-pair{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start;padding:20px;border:1px solid #d9e5ef;border-radius:13px;margin-top:15px;background:#f6faff}
+.step16-qr{display:grid;justify-items:center;gap:8px}
+.step16-qr img{width:225px;max-width:100%;border-radius:10px;background:white;padding:8px;border:1px solid #d2dbe5}
+.step16-qr small{color:#62728b;font-size:11px;text-align:center}
+.step16-url{display:grid;gap:5px;padding:10px;background:#f0f1f5;border-radius:9px;overflow-wrap:anywhere}
+.step16-url code{font-size:11px;overflow-wrap:anywhere}
+.step16-panel p{line-height:1.6}
+.step16-mobile-shell{max-width:800px;margin:0 auto;padding:22px 15px;min-height:100vh;background:#f4f6fa;color:#162a43}
+.step16-mobile-shell header{background:#14243a;border-radius:16px;color:#fff;padding:20px;margin-bottom:15px}
+.step16-mobile-shell header h1{font-size:21px;margin:0 0 6px}
+.step16-mobile-shell header p{font-size:12px;color:#b8c9dd;margin:0}
+.step16-mobile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.step16-mobile-actions button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+.step16-mobile-video{width:100%;height:clamp(250px,70vh,560px);object-fit:contain;background:#0c1727;border-radius:14px}
+.step16-mobile-shell>p,.step16-mobile-shell>label{margin-top:13px}
+@media(max-width:660px){.step16-pair{grid-template-columns:1fr}.step16-panel .button-row{flex-wrap:wrap}.step16-mobile-actions button{font-size:12px}}

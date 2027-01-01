@@ -1,0 +1,7 @@
+{
+  // Roman Urdu: Cloudflare Worker ka naam aur AI model binding define karta hai.
+  "name": "nexus-ai-quiz-maker",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" }
+}

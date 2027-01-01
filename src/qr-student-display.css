@@ -1,0 +1,47 @@
+/* Keep both on-screen cards proportional. The existing printed card is untouched. */
+@media screen {
+ .nexus-cloud-app .cloud-original-print-area .step8-id-card{min-height:248px;aspect-ratio:1.585/1;overflow:hidden;border-radius:16px;height:auto}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-card.nexus-student-scan-card{min-height:248px;aspect-ratio:1.585/1;overflow:hidden;border-radius:16px;height:auto}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-head{padding:12px 16px}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-inner{padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-top{gap:12px}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-photo{width:72px;height:83px;flex-shrink:0}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-bottom{gap:8px;margin-top:4px;padding-top:4px;align-items:center}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-bottom>div{gap:4px;min-width:0}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-bottom img{width:clamp(100px,28vw,120px);height:auto;aspect-ratio:1;flex-shrink:0;image-rendering:pixelated;object-fit:contain;background:white}
+ .nexus-student-qr-large{text-align:center;background:#fff;color:#142236;padding:20px;border:1px solid #e0e5ed;border-radius:16px;margin:16px auto;max-width:440px;width:100%;box-sizing:border-box}
+ .nexus-student-qr-large img{width:min(100%,340px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;display:block;margin:10px auto}
+ .nexus-student-qr-large .btn{margin:12px auto 0}
+}
+@media screen and (max-width:480px){
+ .nexus-cloud-app .cloud-original-print-area .step8-id-card,.nexus-cloud-app .cloud-original-print-area .step8-id-card.nexus-student-scan-card{min-height:224px;aspect-ratio:auto}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-head{padding:10px 12px}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-photo{width:62px;height:73px}
+ .nexus-cloud-app .cloud-original-print-area .nexus-student-scan-card .step8-id-inner{padding:9px 11px}
+}
+@media print{.nexus-student-qr-large{display:none!important}}
+
+/* iOS/Safari: remove video intrinsic dimensions from the grid layout.
+   Preview is a centered absolute layer; decoding still uses full camera frames. */
+@media screen {
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-scanner .nexus-qr-scanner-frame{
+  position:relative;display:block;isolation:isolate;overflow:hidden;width:100%;
+  min-width:0;min-height:0;background:#14243a;
+ }
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-scanner .nexus-qr-scanner-frame video{
+  position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;
+  max-width:none;max-height:none;object-fit:cover;object-position:50% 50%;z-index:1;
+ }
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-scanner .nexus-qr-scanner-frame .nexus-qr-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+ }
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-scanner .nexus-qr-scanner-frame .nexus-qr-guide{
+  position:absolute;inset:auto;left:50%;top:50%;width:min(55%,180px);height:auto;
+  aspect-ratio:1/1;transform:translate(-50%,-50%);z-index:2;pointer-events:none;
+ }
+}
+@media screen and (max-width:560px){
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-scanner .nexus-qr-scanner-frame{
+  height:clamp(240px,85vw,390px);max-height:56vh;
+ }
+}

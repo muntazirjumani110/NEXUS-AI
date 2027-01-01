@@ -1,0 +1,31 @@
+{
+  "name": "nexus-ai-quiz-staging-v1",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_bHGAddH1JA31-ws5hJUFvQ_Ag_eJo0G"
+  },
+  "ratelimits": [
+    {
+      "name": "REQUEST_LIMIT",
+      "namespace_id": "72653481",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    },
+    {
+      "name": "QUIZ_LIMIT",
+      "namespace_id": "72653482",
+      "simple": {
+        "limit": 4,
+        "period": 60
+      }
+    }
+  ]
+}

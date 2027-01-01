@@ -1,0 +1,12 @@
+NEXUS AI staging model pack: @vladmandic/face-api, version 1.7.15.
+Source package: https://www.npmjs.com/package/@vladmandic/face-api/v/1.7.15
+Runtime source and MIT license: https://github.com/vladmandic/face-api
+Original face-api.js source and MIT license: https://github.com/justadudewhohacks/face-api.js
+Original model license statement: https://github.com/justadudewhohacks/face-api.js/issues/315
+Tiny Face Detector and Face Landmark weights are distributed under the original project's MIT grant.
+ResNet face recognition weights are derived from Davis King's publicly released dlib recognition model:
+https://blog.dlib.net/2017/02/high-quality-face-recognition-with-deep.html
+Bundled TensorFlow.js: Apache License, Version 2.0, Copyright Google LLC.
+https://github.com/tensorflow/tfjs
+Static model assets only; no training images, participant images, personal records, or biometric templates are in this folder.
+Staging is for consenting adult volunteers and fictional records only. Actual deployment for schools requires privacy, consent, data provenance, security, and accuracy review.

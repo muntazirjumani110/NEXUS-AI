@@ -1,0 +1,4 @@
+# OPTIONAL: Large downloads and pre-trained weights needed for Deep Learning FaceNet512.
+# Use a compatible Python 3.11 environment and sufficient disk space.
+# DL availability varies by machine/OS. Never imply this module is installed by default.
+deepface>=0.0.93

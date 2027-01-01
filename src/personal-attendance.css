@@ -1,0 +1,27 @@
+/* Student aur Parent attendance summary - NEXUS AI orange/navy theme */
+.personal-attendance .pa-topline{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.personal-attendance .pa-topline h2{margin:6px 0 9px;font-size:21px}
+.personal-attendance .pa-kicker{font-size:10px;letter-spacing:1.3px;font-weight:850;color:#ef7a20}
+.personal-attendance .pa-readonly{padding:7px 12px;border-radius:999px;background:#eaf2ff;color:#1d4f83;font-size:11px;font-weight:750}
+.personal-attendance .pa-filters{display:flex;gap:15px;flex-wrap:wrap;margin:23px 0 21px}
+.personal-attendance .pa-filters label{display:grid;gap:6px;min-width:220px;flex:1;font-size:12px;font-weight:650;color:#62758a}
+.personal-attendance .pa-filters select{width:100%}
+.personal-attendance .pa-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:10px 0 25px}
+.personal-attendance .pa-metric{background:#f7f9fc;border:1px solid #e5ebf1;border-radius:13px;display:flex;flex-direction:column;gap:7px;padding:17px 14px;min-width:0}
+.personal-attendance .pa-metric svg{color:#f47b20}
+.personal-attendance .pa-metric strong{color:#14243a;font-size:27px;letter-spacing:-1px}
+.personal-attendance .pa-metric span{color:#6e8196;font-size:11px}
+.personal-attendance .pa-percent{background:#fff2e8;border-color:#ffdcc1}
+.personal-attendance .pa-percentage-wrap{border:1px solid #e8eef3;border-radius:12px;padding:17px 19px}
+.personal-attendance .pa-percentage-wrap>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.personal-attendance .pa-percentage-wrap>div:first-child span{color:#788697}
+.personal-attendance .pa-progress{height:12px;background:#e9eef4;border-radius:99px;overflow:hidden;margin:13px 0 7px}
+.personal-attendance .pa-progress span{display:block;height:100%;background:linear-gradient(90deg,#f47b20,#ffb36b);border-radius:inherit;transition:width .2s}
+.personal-attendance .pa-history-count{color:#718299;font-size:12px}
+.personal-attendance .pa-status{display:inline-block;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.personal-attendance .pa-present{background:#e7f6eb;color:#167b3c}
+.personal-attendance .pa-late{background:#fff1db;color:#a36306}
+.personal-attendance .pa-absent{background:#ffe8e8;color:#b13131}
+.personal-attendance .pa-empty{padding:20px;background:#f7f9fc;color:#718299;font-size:13px;border-radius:10px}
+@media(max-width:920px){.personal-attendance .pa-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:530px){.personal-attendance .pa-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.personal-attendance .pa-metric strong{font-size:23px}.personal-attendance .pa-filters label{min-width:100%}}

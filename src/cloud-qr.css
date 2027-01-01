@@ -1,0 +1,70 @@
+.nexus-qr-actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+.nexus-qr-actions label:not(.nexus-qr-upload){flex:1;min-width:200px;max-width:480px}
+.nexus-qr-actions button,.nexus-qr-upload{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.nexus-qr-camera{position:relative;width:min(100%,600px);background:#0f172a;border-radius:12px;overflow:hidden;margin:12px 0;min-height:180px}
+.nexus-qr-camera video{display:block;width:100%;max-height:420px;object-fit:contain}
+.nexus-qr-guide{position:absolute;inset:20% 25%;border:2px solid #fb923c;border-radius:12px;pointer-events:none}
+.nexus-qr-upload{position:relative;cursor:pointer;overflow:hidden;display:inline-flex}
+.nexus-qr-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.nexus-qr-preview{padding:16px;border:1px solid #dce3eb;border-radius:12px;margin:16px 0;background:#f8fafc}
+.nexus-qr-preview h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:18px;color:#142236}
+.nexus-qr-preview-grid{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+.nexus-qr-preview-grid span{font-size:12px;color:#64748b}
+.nexus-qr-preview-grid strong{display:block;color:#142236;font-size:14px;margin-top:5px}
+.nexus-qr-check{display:flex;gap:8px;align-items:center;margin:14px 0;color:#142236}
+.nexus-qr-check input{width:auto!important;margin:0!important}
+.nexus-qr-preview button+button{margin-left:8px}
+
+/* Original NEXUS Step8 Student ID design from user-provided source. */
+.step8-card-choice{display:grid;gap:5px;font-size:12px;max-width:260px;margin-bottom:15px}
+.step8-print-area{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;padding:25px 10px;background:#f0f3f7;border-radius:12px;margin-top:17px}
+.step8-id-card{width:440px;max-width:100%;aspect-ratio:1.585/1;border-radius:16px;background:#fff;box-shadow:0 15px 30px #15283d29;overflow:hidden;display:flex;flex-direction:column;color:#20334e}
+.step8-id-head{background:#162840;color:white;display:flex;align-items:center;justify-content:space-between;padding:17px 19px;font-weight:900;letter-spacing:.3px}
+.step8-id-head b{color:#f47b20}.step8-school-line{font-size:9px;letter-spacing:1.5px;font-weight:700}
+.step8-id-inner{background:linear-gradient(140deg,#fff,#fff8f0);padding:16px;flex:1}
+.step8-id-top{display:flex;align-items:flex-start;gap:17px}.step8-id-photo{height:110px;width:95px;object-fit:cover;border-radius:9px;border:3px solid #f47b20;background:#eee}
+.step8-id-fallback{display:grid;place-items:center;font-size:44px;color:#73859b}
+.step8-id-fields{min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.step8-id-fields>strong{font-size:19px;line-height:1.1}.step8-id-fields>span{font-size:9px;font-weight:800;color:#cb690e;letter-spacing:2px}.step8-id-fields div{font-size:11px;color:#6d7c90}.step8-id-fields div b{color:#132b49}
+.step8-id-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px;border-top:1px solid #eaecef;padding-top:5px}.step8-id-bottom>div{display:grid;gap:7px}.step8-id-bottom small{color:#7e8996;font-size:9px}.step8-id-bottom strong{color:#f47b20;font-size:12px}
+.step8-id-bottom img{width:88px;height:88px;image-rendering:pixelated}.step8-id-back .step8-id-inner{display:flex;flex-direction:column;gap:5px}.step8-id-back p{font-size:12px;margin:4px 0}.step8-id-back small{font-size:10px;color:#687b8f}
+/* Original front/back ID-1 print size, scoped to the online card. */
+@media(max-width:500px){
+ .cloud-original-print-area .step8-id-card{aspect-ratio:auto;min-height:260px}
+ .cloud-original-print-area .step8-id-head{padding:13px;gap:8px}
+ .cloud-original-print-area .step8-id-top{gap:12px}
+ .cloud-original-print-area .step8-id-photo{width:78px;height:92px}
+}
+@media print{
+ body:has(.cloud-original-print-area) .sidebar,
+ body:has(.cloud-original-print-area) .topbar,
+ body:has(.cloud-original-print-area) .hero,
+ body:has(.cloud-original-print-area) .content>.callout,
+ body:has(.cloud-original-print-area) .content>.muted,
+ body:has(.cloud-original-print-area) .nexus-qr-panel>.panel-head,
+ body:has(.cloud-original-print-area) .nexus-qr-panel>.nexus-qr-actions,
+ body:has(.cloud-original-print-area) .nexus-qr-panel>p{display:none!important}
+ body:has(.cloud-original-print-area) .app,
+ body:has(.cloud-original-print-area) .main,
+ body:has(.cloud-original-print-area) .content,
+ body:has(.cloud-original-print-area) .nexus-qr-panel{
+  position:static!important;display:block!important;overflow:visible!important;
+  height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+  border:0!important;box-shadow:none!important;width:auto!important
+ }
+ body:has(.cloud-original-print-area) .cloud-original-print-area{display:flex!important;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:10mm!important;background:white!important;padding:0!important;margin:0!important}
+ body:has(.cloud-original-print-area) .step8-id-card{width:85.6mm!important;height:54mm!important;max-width:unset!important;aspect-ratio:auto!important;border:1px solid #ddd;box-shadow:none!important;border-radius:1.8mm!important;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body:has(.cloud-original-print-area) .step8-id-head{padding:2.2mm 3mm;font-size:11px}
+ body:has(.cloud-original-print-area) .step8-school-line{font-size:5px}
+ body:has(.cloud-original-print-area) .step8-id-inner{padding:2mm 3mm}
+ body:has(.cloud-original-print-area) .step8-id-photo{width:17mm;height:18mm;font-size:28px;border-width:1.5px}
+ body:has(.cloud-original-print-area) .step8-id-fields{gap:2px}
+ body:has(.cloud-original-print-area) .step8-id-fields>strong{font-size:11px}
+ body:has(.cloud-original-print-area) .step8-id-fields div{font-size:7px}
+ body:has(.cloud-original-print-area) .step8-id-bottom{margin-top:1mm;gap:2mm}
+ body:has(.cloud-original-print-area) .step8-id-bottom>div{gap:2px}
+ body:has(.cloud-original-print-area) .step8-id-bottom img{width:18mm;height:18mm}
+ body:has(.cloud-original-print-area) .step8-id-bottom strong{font-size:7px}
+ body:has(.cloud-original-print-area) .step8-id-bottom small{font-size:6px}
+ body:has(.cloud-original-print-area) .step8-id-back p{font-size:8px;margin:2px 0}
+ body:has(.cloud-original-print-area) .step8-id-back small{font-size:7px}
+}

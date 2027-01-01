@@ -1,0 +1,39 @@
+{
+  "name": "nexus-ai-studio-staging-v1",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_bHGAddH1JA31-ws5hJUFvQ_Ag_eJo0G"
+  },
+  "ratelimits": [
+    {
+      "name": "REQUEST_LIMIT",
+      "namespace_id": "72653501",
+      "simple": {
+        "limit": 40,
+        "period": 60
+      }
+    },
+    {
+      "name": "STUDIO_LIMIT",
+      "namespace_id": "72653502",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    },
+    {
+      "name": "IMAGE_LIMIT",
+      "namespace_id": "72653503",
+      "simple": {
+        "limit": 2,
+        "period": 60
+      }
+    }
+  ]
+}

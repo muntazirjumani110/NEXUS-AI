@@ -1,0 +1,60 @@
+/* NEXUS AI Step 10 ML/DL modules; harmonize with original navy/orange UI. */
+.step10-ai .step10-header{display:flex;gap:13px;align-items:center;margin-bottom:13px;color:#f47b20}
+.step10-header h2{color:#172840;font-size:17px;margin:0 0 5px}
+.step10-header p{margin:0}
+.step10-ai .step10-label{display:grid;gap:7px;color:#4b5a70;font-size:12px;font-weight:700}
+.step10-ai .step10-label input,.step10-ai .step10-label select{width:100%;font-size:13px}
+.step10-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0 10px}
+.step10-prob{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 13px}
+.step10-prob strong{font-size:38px;color:#f47b20}.step10-prob span{color:#66768c;font-size:12px}
+.step10-meter{height:13px;border-radius:30px;background:#e9eef2;overflow:hidden}
+.step10-meter span{display:block;height:100%;background:linear-gradient(90deg,#e77a33,#54b6ad);border-radius:30px}
+.step10-obs{display:flex;gap:12px;color:#4a5870;background:#f5f8fb;padding:15px;border-radius:12px;font-size:12px}
+.step10-obs ul{margin:9px 0 0;padding-left:21px}
+.step10-error{padding:12px;background:#fff0f0;border:1px solid #efbebe;color:#ac2929;border-radius:8px;font-size:12px}
+.step10-warning{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#a35d0b;background:#fff8e7;padding:11px;border-radius:9px;line-height:1.5}
+.step10-camera{height:245px;background:#14243a;display:grid;place-items:center;overflow:hidden;border-radius:12px}
+.step10-camera video{height:100%;width:100%;object-fit:contain}
+.step10-camera-empty{display:grid;place-items:center;gap:10px;color:#b4c4d4;font-size:12px}
+.step10-face-actions{margin-top:17px;display:grid;gap:12px}
+.step10-consent{display:flex;align-items:flex-start;gap:10px;color:#53647a;font-size:12px}
+.step10-consent input{flex:none;width:17px;height:17px}
+.step10-candidate{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #8ecbb8;border-radius:12px;flex-wrap:wrap;background:#f0fff9;color:#265d4f}
+.step10-candidate>div{flex:1;min-width:170px}.step10-candidate p{font-size:12px;margin:4px 0 0}
+@media(max-width:660px){.step10-form{grid-template-columns:1fr}.step10-camera{height:210px}}
+
+.step10-enrollment-directory{margin-top:18px;padding:16px;border:1px solid #d8e1ea;border-radius:12px}
+.step10-enrollment-directory h3{margin:0;font-size:1rem}
+.step10-enrollment-table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left;margin-top:8px}
+.step10-enrollment-table th,.step10-enrollment-table td{padding:10px;border-bottom:1px solid #e5eaf0}
+
+/* Step 12: fast OpenCV preview boxes, not verified identity. */
+.step10-ai .step10-camera{position:relative}
+.step10-ai .step12-box-layer{position:absolute;inset:0;pointer-events:none}
+.step10-ai .step12-face-box{position:absolute;border:3px solid #21d07a;border-radius:9px;box-shadow:0 0 0 1px #1235,0 0 15px #21d07a66}
+.step10-ai .step12-face-box.is-multiple{border-color:#ffb020;box-shadow:0 0 10px #ffb02066}
+
+/* Step 13: Larger live preview, readable control rows, cumulative one-photo selection */
+.step10-ai .step10-camera{height:clamp(320px,45vw,540px);min-height:320px;width:100%;max-width:1024px;margin-inline:auto;position:relative;background:#10233a}
+.step10-ai .step10-camera video{width:100%;height:100%;object-fit:contain}
+.step13-live-toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:12px 0}
+.step13-upload-list{border:1px solid #ddd;border-radius:12px;padding:12px;margin:12px 0;display:grid;gap:10px}
+.step13-upload-list>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.step13-upload-list>div span{overflow-wrap:anywhere}
+@media(max-width:600px){.step10-ai .step10-camera{height:340px;min-height:340px}}
+/* Step 14: large responsive camera; overlay matches object-fit letterbox offset */
+.step10-ai .step10-camera{position:relative;height:clamp(340px,45vw,540px);width:100%;max-width:1100px;margin:auto;background:#071728;overflow:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.step10-ai .step10-camera video{width:100%;height:100%;object-fit:contain}
+.step10-ai .step12-box-layer{position:absolute;pointer-events:none}
+.step10-ai .step12-face-box{position:absolute;border:3px solid #21dc81;box-shadow:0 0 0 1px #172942,0 0 13px #21dc8180;border-radius:10px}
+.step10-ai .step12-face-box.is-multiple{border-color:#ffc14d}
+.step14-status{padding:12px 14px;margin:12px 0;background:#eaf3fc;border:1px solid #c7dbee;border-radius:10px;overflow-wrap:anywhere;color:#183c60;font-size:13px;line-height:1.55}
+.step10-ai .step13-upload-list{min-height:52px}
+@media(max-width:650px){.step10-ai .step10-camera{height:clamp(275px,70vw,420px);min-height:275px}}
+
+/* Step 15: keep automatic-demo controls readable on laptop and phone. */
+.step10-ai .step15-toolbar{display:grid;gap:12px;padding:15px;margin:14px 0;border:1px solid #cdddeb;background:#f4f9fd;border-radius:12px}
+.step10-ai .step15-toolbar .button-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step10-ai .step15-toolbar .step10-consent{font-size:13px;align-items:center;color:#244260}
+.step10-ai .step15-toolbar .muted{overflow-wrap:anywhere}
+@media(max-width:640px){.step10-ai .step15-toolbar .button-row{align-items:stretch;flex-direction:column}.step10-ai .step15-toolbar .button-row button{width:100%}}

@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {whatsAppDraftUrl,parentActivationMessage,passwordResetMessage} from '../src/step8-whatsapp.js';
+
+const parent=parentActivationMessage({code:'ABCD12345678'});
+const student=passwordResetMessage({role:'student',code:'ZXCV98765432'});
+const parentReset=passwordResetMessage({role:'parent',code:'PARENT123456'});
+assert.match(parent,/Parent Activation/);
+assert.match(parent,/ABCD12345678/);
+assert.match(student,/Student Password Reset/);
+assert.match(student,/student username/);
+assert.match(parentReset,/registered parent mobile number/);
+const url=whatsAppDraftUrl('0300-1234567',parent);
+assert.ok(url.startsWith('https://wa.me/923001234567?text='));
+assert.equal(new URL(url).searchParams.get('text'),parent);
+assert.equal(whatsAppDraftUrl('+92 300 1234567',student),`https://wa.me/923001234567?text=${encodeURIComponent(student)}`);
+assert.equal(whatsAppDraftUrl('invalid',parent),null);
+assert.equal(whatsAppDraftUrl('03001234567',''),null);
+assert.ok(!parent.includes('https://'));
+const jsx=readFileSync(new URL('../src/Step8.jsx',import.meta.url),'utf8');
+assert.ok(jsx.includes('function WhatsAppOneClick'));
+assert.ok(jsx.includes('message={parentActivationMessage(invitation)}'));
+assert.ok(jsx.includes('message={passwordResetMessage(resetInvitation)}'));
+assert.ok(jsx.includes('Open WhatsApp with message (FREE)'));
+assert.ok(jsx.includes('Copy message'));
+console.log('PASS free manual WhatsApp draft for parent activation and student/parent recovery; phone checking and button markers.');

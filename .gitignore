@@ -1,0 +1,49 @@
+# Dependencies and build artifacts
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+.wrangler/
+.vite/
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.pfx
+*.p12
+*.enc
+*.salt
+# Confidential local records
+private_demo/
+**/private_demo/
+**/uploads/
+**/face_samples/
+**/embeddings/
+**/student_photos/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite*
+*.log
+# Large or unverified model assets
+*.onnx
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.bin
+*.wasm
+*.safetensors
+**/models/
+# Backups and working archives
+*Backup*/
+*backup*/
+*.zip
+*.mp4
+*.m4a

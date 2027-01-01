@@ -1,0 +1,11 @@
+# Python 3.11 recommended for both ML and optional DeepFace.
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+scikit-learn>=1.4,<2
+numpy>=1.26,<3
+joblib>=1.3,<2
+python-multipart>=0.0.9,<1
+opencv-python-headless>=4.8,<5
+
+# Required for Step 16 WebSocket signaling
+websockets>=12,<17

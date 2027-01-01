@@ -1,0 +1,41 @@
+NEXUS AI Step 18 | 18 December 2026
+Test environment: Linux, Python 3.12, Node 24, CPU. Windows launchers reviewed, not executed.
+
+PASS npm ci and npm run build. Vite warning about a JS bundle above 500 kB.
+PASS 16 JS scripts (see list below), including shared duplicate, undo and simulated continuous checks.
+PASS python tests/check-step16-python.py (in-memory mobile WebSocket relay).
+PASS ai-backend: python -m pytest -q tests (12 passed, 2 dependency deprecation warnings).
+Two original tests initially omitted the mandatory admin header. Updated the test clients to supply it and retained the API key requirement. Unauthenticated Walk access separately tested for 403.
+PASS headless Chromium with simulated webcam and mocked Walk response. A fictional roll got one ArcFace auto demo record, Undo was visible, and AI Studio opened. Classic enrollment API offline during this UI check. No physical camera or face inference in this test.
+PASS simulated Ollama unavailable: chat bridge returns 503 with setup guidance.
+PASS real supervision ByteTrack with two synthetic boxes over four frames. Fake detector, embeddings and PAD. Other tests include encrypted store roundtrip/deletion, duplicate enrollment, missing consent, ambiguous, spoof, frozen and multi-frame decisions.
+
+From ai-backend, run python benchmark.py
+Synthetic only: 150 enrolled, 1500 noisy queries, correct nearest ID 1500
+Lookup milliseconds median / p95: [0.015413   0.02765205]
+The gallery uses 150 normalized random vectors. Each of 1,500 queries perturbs a stored vector. This measures cosine lookup only. It excludes camera, enrollment, inference, tracking, liveness and network. It does not estimate real recognition accuracy or end-to-end speed.
+
+PENDING: actual licensed model inference, GPU, volunteer validation, Qwen and SD-Turbo generation, Android/iPhone, real CCTV, RTSP latency and offline machine tests. No consenting adult sample set, actual laptop or model weights were available. No real FaceNet512 vs ArcFace result. Do not infer a winner.
+
+Reproduction:
+- Install requirements-test.txt from ai-backend. Run pytest in a disposable copy because the old ML test retrains its synthetic demo model.
+- With both models installed, run python benchmark.py PRIVATE_FOLDER from ai-backend. Use a private folder outside this project, one fictional subdirectory per consenting adult, two or more adult volunteers and several different .jpg files each. The first sorted image is the reference, others are probes. Reports closed-set rank-one counts and warm median/p95 per image including detection, without liveness or streams. This does not measure open-set false matches.
+- For field evaluation, disable auto initially. Use fresh adult volunteers and fictional rolls, written consent, separate calibration and held-out trials. Test two people crossing, unknowns, backlight, modest rotations, printed photos, phone video replay, dropped frames and camera switches. Note false accepts, misses, spoof accepts, genuine rejections, track swaps, scan rate and gate-to-save delay. Repeat after unplugging internet on the same laptop. Check shared QR duplicate, Undo, staff review, deletion and restart. Stop for unexpected auto-saves. Delete biometric samples and test media after the agreed period.
+
+JavaScript scripts:
+PASS tests/check-account-management.mjs
+PASS tests/check-auto-roll.mjs
+PASS tests/check-free-whatsapp.mjs
+PASS tests/check-parent-hotfix.mjs
+PASS tests/check-parent-setup.mjs
+PASS tests/check-personal-attendance.mjs
+PASS tests/check-project.mjs
+PASS tests/check-recovery-inbox-teacher-delete.mjs
+PASS tests/check-signup-gender-dob.mjs
+PASS tests/check-step10-structure.mjs
+PASS tests/check-step13-upgrade.mjs
+PASS tests/check-step15-auto.mjs
+PASS tests/check-step16-attendance.mjs
+PASS tests/check-step17.mjs
+PASS tests/check-teacher-access-passwords.mjs
+PASS test-continuous.mjs

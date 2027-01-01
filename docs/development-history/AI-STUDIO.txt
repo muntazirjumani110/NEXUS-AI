@@ -1,0 +1,14 @@
+NEXUS AI | Step 17 + AI Studio | Windows
+Extract into a new folder. Preserve your earlier folder and private data.
+Install Node.js 22 LTS, Python 3.11 with py launcher and Ollama from https://ollama.com/download/windows
+Open Ollama. Stop any old Vite server on 5173.
+1. Double click SETUP-STUDIO.cmd once. Internet and several GB of free storage are required.
+2. Run START-STUDIO.cmd each time. Leave both windows open. Use http://localhost:5173
+3. Sign in with a demo role and open AI Studio. See START-HERE.txt for the separate face backend on 8000. Do not start Vite twice.
+Chat uses Ollama qwen2.5:3b and up to nine recent messages. Ask follow-up questions in the same chat.
+Image uses stabilityai/sd-turbo via Diffusers. The first image downloads weights. Try a short English description, e.g. a ringed planet against a dark sky. CPU can be slow. GPU use requires CUDA-enabled PyTorch. If short on memory, use one mode at a time.
+Answer + Image sends the same prompt to both models independently. Pictures are illustrative and can contain errors. Image mode uses only the latest prompt. Save PNG before leaving. Stop waiting cancels the browser request, but local inference may continue.
+Dictate inserts text for review before Send. Select English, Hindi or Urdu. Listen reads a message. Read text speaks a draft. Support varies. Browser speech can use remote services.
+Optional dashboard counts are computed from the current demo view. No individual records are fetched by Studio. New chat clears context. Use fictional information only.
+This is a supervised localhost prototype. It has no reliable content moderation or server-enforced user separation. Do not expose publicly or use with real school data. No Steps 18/19 changes. Existing face controls remain in place.
+Text file inserts short TXT, Markdown or CSV into your draft (1,500 characters total). Edit or copy messages. Retry resends the last question in the current mode. Save chat exports text only.

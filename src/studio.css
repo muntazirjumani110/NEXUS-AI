@@ -1,0 +1,30 @@
+.nxstudio{background:white;border:1px solid #dde5ec;border-radius:18px;overflow:hidden;color:#172e47;font-size:14px;box-shadow:0 8px 25px #142c4610}
+.nxstudio header,.nxtools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.nxstudio header{background:#12283f;color:white;padding:14px 18px}
+.nxstudio header svg,.nxintro svg{color:#ff873c}
+.nxstudio button,.nxstudio select{display:inline-flex;align-items:center;gap:5px;width:auto;cursor:pointer;background:white;color:#233d57;border:1px solid #dae2ea;border-radius:10px;font:inherit;font-size:13px;padding:8px 11px}
+.nxstudio header button,.nxstudio select,.nxstudio .nxsend{margin-left:auto}
+.nxstudio button:hover,.nxstudio button[aria-pressed=true]{background:#fff1e5;color:#9a3700;border-color:#fb984e}
+.nxstudio .nxsend{background:#c54a09;color:white}
+.nxstudio button:disabled{opacity:.55;cursor:default}
+.nxfeed{padding:18px;height:clamp(300px,45vh,610px);overflow:auto;background:#f6f9fc}
+.nxintro{text-align:center;padding:4vh 0}.nxintro button{margin:5px}.nxintro h2{margin:10px 0}
+.nxfeed article{width:fit-content;max-width:90%;background:white;border:1px solid #dee7ef;border-radius:15px 15px 15px 3px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;margin:10px 0;line-height:1.65}
+.nxfeed article.user{margin-left:auto;color:white;background:#1a3a58;border-radius:15px 15px 3px 15px}
+.nxfeed article button{color:inherit;background:none;border:none;padding:4px 0;font-size:12px}
+.nxfeed img{display:block;width:min(100%,420px);border-radius:9px}
+.nxstudio form{padding:14px;display:grid;gap:10px}.nxstudio textarea{width:100%;font:inherit;resize:vertical;min-height:66px;border:1px solid #ccd8e2;padding:12px;border-radius:10px}
+.nxstudio label{display:flex;align-items:center;gap:6px;font-size:13px}.nxstudio input{width:auto}.nxstudio form small{color:#51667a}
+.nxstudio header button+button{margin-left:0}
+.nxstudio .nxtools label:first-of-type{margin-left:auto}
+.nxstudio .nxtools select{margin:0}
+.nxarchive{max-height:190px;overflow:auto;background:#fff8ef;padding:12px}
+.nxarchive>div,.nxprogress{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;gap:8px}
+.nxarchive>button{margin-left:12px}
+.nxarchive button{overflow-wrap:anywhere;text-align:left}
+.nxprogress{background:#fff5e9;color:#933907;font-variant-numeric:tabular-nums}
+.nxpulse{color:#c54a09}
+.nxstamp{display:block;color:#546b80;margin-top:8px;font-size:11px}
+.nxstudio pre{background:#132941;color:#f4faff;padding:14px;border-radius:10px;overflow:auto;white-space:pre;font:13px/1.6 Consolas,monospace}
+.nxstudio form,.nxstudio .nxfeed{min-width:0}
+@media(max-width:650px){.nxstudio header,.nxfeed{padding:10px}.nxstudio .nxtools label:first-of-type{margin-left:0}.nxstudio header button{margin-left:0}.nxstudio article{max-width:100%}}

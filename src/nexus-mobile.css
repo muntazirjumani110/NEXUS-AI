@@ -1,0 +1,190 @@
+/* NEXUS AI online responsive layer.
+   Scoped to the Online Portal. Screen-only; no changes to attendance or print layouts. */
+.nexus-cloud-app .nexus-drawer-close,.nexus-cloud-app .nexus-mobile-icon{display:none}
+.nexus-cloud-app .nexus-mobile-title{min-width:0}
+.nexus-cloud-app .nexus-mobile-title strong{overflow-wrap:anywhere}
+.nexus-cloud-app .nexus-drawer-overlay{border:0;margin:0;padding:0}
+.nexus-cloud-app .nexus-sidebar-brand-row{display:flex;justify-content:space-between;align-items:flex-start}
+.nexus-cloud-app .nexus-sidebar-brand-row .brand{flex:1;min-width:0}
+.nexus-cloud-app .nexus-sidebar-brand-row .brand-mark{flex-shrink:0}
+.nexus-cloud-app .nav-link svg,.nexus-cloud-app .top-actions svg{flex-shrink:0}
+.nexus-cloud-app :is(.content,.panel,.table-wrap,.metric,.quick,.two-col,.s360-panel){min-width:0}
+.nexus-cloud-app :is(.content,.panel) :is(img,video,canvas){max-width:100%}
+.nexus-cloud-app :is(.panel,.s360-panel) :is(p,small,.callout,.badge,.record span){overflow-wrap:anywhere}
+.nexus-cloud-app :is(.panel,.s360-panel) :is(input,textarea,select){max-width:100%}
+.nexus-cloud-app :is(.panel,.s360-panel) :is(input[type=checkbox],input[type=radio]){flex-shrink:0}
+.nexus-cloud-app .table-wrap{max-width:100%;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.nexus-cloud-app .panel-head{flex-wrap:wrap}
+.nexus-cloud-app .panel-head>div{min-width:0}
+.nexus-cloud-app .s360-account-button{flex-shrink:0}
+@media screen and (max-width:960px){
+ /* Tablet and phone get a drawer, instead of squeezing pages next to a fixed sidebar. */
+ .nexus-cloud-app{display:block;min-height:100vh;min-height:100dvh;width:100%;max-width:100%}
+ .nexus-cloud-app .main{margin-left:0;width:100%;min-width:0}
+ .nexus-cloud-app .sidebar{width:min(86vw,320px);max-width:calc(100% - 20px);padding: max(18px,env(safe-area-inset-top)) 15px max(16px,env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:51;box-shadow:0 0 36px #09162955;overflow-y:auto;overscroll-behavior:contain}
+ .nexus-cloud-app .sidebar.open{transform:translateX(0);visibility:visible}
+ .nexus-cloud-app .nexus-drawer-overlay{display:block;position:fixed;inset:0;width:100%;height:100%;background:#0e1d32a0;z-index:50}
+ .nexus-cloud-app .nexus-sidebar-brand-row .brand{margin:4px 4px 22px}
+ .nexus-cloud-app .nexus-drawer-close{display:inline-grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid #ffffff26;border-radius:10px;background:#ffffff0d;color:white}
+ .nexus-cloud-app .sidebar nav{gap:5px}
+ .nexus-cloud-app .sidebar .nav-link{min-height:46px;padding:12px 13px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+ .nexus-cloud-app .sidebar-bottom{margin-top:18px;padding:15px 6px 8px;min-height:62px}
+ .nexus-cloud-app .sidebar-bottom strong{overflow-wrap:anywhere}
+ /* Compact accessible sticky toolbar. Leave notifications, refresh and logout available. */
+ .nexus-cloud-app .topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:9px;height:auto;min-height:66px;padding:9px max(14px,env(safe-area-inset-right)) 9px max(14px,env(safe-area-inset-left));background:#fff;box-shadow:0 3px 15px #1628400b}
+ .nexus-cloud-app .mobile-menu{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #e2e8ef;border-radius:12px;color:#14243a;background:#f7f9fc}
+ .nexus-cloud-app .topbar .nexus-mobile-title strong{font-size:15px;line-height:1.25}
+ .nexus-cloud-app .topbar .top-sub{display:none}
+ .nexus-cloud-app .topbar .top-actions{display:flex;gap:7px;align-items:center;flex-wrap:nowrap}
+ .nexus-cloud-app .topbar .demo-tag{display:none}
+ .nexus-cloud-app .topbar .mini-btn{min-width:44px;min-height:44px;justify-content:center;padding:8px 9px;border-radius:12px;white-space:nowrap}
+ .nexus-cloud-app .topbar .nexus-mobile-icon{display:inline-flex}
+ .nexus-cloud-app .topbar .nexus-desktop-action-text{display:none}
+ .nexus-cloud-app .content{width:100%;max-width:100%;padding:20px max(16px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0 auto}
+ .nexus-cloud-app .hero{padding:24px 22px;border-radius:20px;margin-bottom:16px;gap:12px}
+ .nexus-cloud-app .hero h1{font-size:clamp(21px,4.5vw,29px);line-height:1.2;margin:8px 0}
+ .nexus-cloud-app .hero p{font-size:13px;line-height:1.5;margin:7px 0}
+ .nexus-cloud-app .hero-glow{display:none}
+ .nexus-cloud-app .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:16px}
+ .nexus-cloud-app .metric{padding:15px;border-radius:14px;gap:6px;box-shadow:0 3px 12px #14243a09}
+ .nexus-cloud-app .metric strong{font-size:25px;overflow-wrap:anywhere}
+ .nexus-cloud-app .metric span{font-size:12px;line-height:1.35}
+ .nexus-cloud-app .two-col{grid-template-columns:minmax(0,1fr);gap:14px}
+ .nexus-cloud-app .panel{padding:17px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 14px #14243a08}
+ .nexus-cloud-app .panel-head{gap:9px;margin-bottom:14px;align-items:center}
+ .nexus-cloud-app .panel h2{font-size:16px;line-height:1.3}
+ .nexus-cloud-app .panel h3{overflow-wrap:anywhere}
+ .nexus-cloud-app .panel-head>.button-row{margin:0}
+ .nexus-cloud-app .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .nexus-cloud-app .quick{padding:14px 12px;min-height:76px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+ .nexus-cloud-app .button-row,.nexus-cloud-app .nexus-qr-actions,.nexus-cloud-app .step13-live-toolbar{gap:9px;flex-wrap:wrap;align-items:center}
+ .nexus-cloud-app .form-grid,.nexus-cloud-app .step10-form{grid-template-columns:minmax(0,1fr);gap:12px}
+ .nexus-cloud-app .form-grid label,.nexus-cloud-app .step10-label,.nexus-cloud-app .nexus-qr-actions label{min-width:0;max-width:100%}
+ .nexus-cloud-app :is(.panel,.s360-panel,.nxstudio) :is(.btn,.mini-btn,.danger-btn){min-height:44px;font-size:13px;line-height:1.25;white-space:normal;justify-content:center;align-items:center;overflow-wrap:anywhere;text-align:center}
+ /* 16px text controls prevent iOS zoom on focus. Checkboxes/radios stay native sized. */
+ .nexus-cloud-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;min-height:44px;max-width:100%}
+ .nexus-cloud-app textarea{width:100%;resize:vertical}
+ .nexus-cloud-app input[type=file]{width:100%;font-size:13px;min-width:0;overflow:hidden}
+ .nexus-cloud-app .full-input{width:100%;max-width:100%}
+ .nexus-cloud-app input[type=checkbox],.nexus-cloud-app input[type=radio]{width:18px;height:18px;min-width:18px;accent-color:#ed7e20}
+ .nexus-cloud-app label:not(.s360-legend label){overflow-wrap:anywhere}
+ .nexus-cloud-app .search-row{max-width:100%;min-width:0}
+ .nexus-cloud-app .search-row input{width:100%;min-width:0;flex:1}
+ .nexus-cloud-app .callout{font-size:13px;line-height:1.5;padding:12px 13px}
+ .nexus-cloud-app .small{font-size:12px;line-height:1.5}
+ /* Keep tables readable and scrollable in their own region, never the whole body. */
+ .nexus-cloud-app .table-wrap{overflow-x:auto;max-width:100%;min-width:0;border:1px solid #e6ecf2;border-radius:12px;scrollbar-width:thin}
+ .nexus-cloud-app .table-wrap table{width:max-content;min-width:100%;max-width:none;font-size:13px;white-space:normal}
+ .nexus-cloud-app .table-wrap th,.nexus-cloud-app .table-wrap td{padding:12px 10px;max-width:260px;overflow-wrap:anywhere;vertical-align:middle}
+ .nexus-cloud-app .table-wrap th{white-space:nowrap;font-size:11px}
+ .nexus-cloud-app .table-wrap .mini-btn{font-size:12px;min-height:40px}
+ .nexus-cloud-app .table-wrap .student-cell{min-width:145px;max-width:220px}
+ .nexus-cloud-app .table-wrap .s360-name-button{line-height:1.4}
+ .nexus-cloud-app .table-wrap .badge{white-space:normal}
+ .nexus-cloud-app .row-actions{flex-wrap:wrap}
+ .nexus-cloud-app .bar-row{grid-template-columns:minmax(75px,1fr) minmax(60px,1.1fr) 42px;gap:7px}
+ .nexus-cloud-app .bar-row>span{overflow-wrap:anywhere;min-width:0}
+ .nexus-cloud-app .answer-row{gap:8px;flex-wrap:wrap}
+ .nexus-cloud-app .answer-row input:not([type=radio]){min-width:0;flex:1 1 150px}
+ .nexus-cloud-app .question{padding:12px}
+ .nexus-cloud-app .option{min-height:46px;overflow-wrap:anywhere;align-items:flex-start}
+ .nexus-cloud-app .question-editor-top{flex-wrap:wrap;gap:8px}
+ /* Camera preview size flexes with viewport; no cropping and no model changes. */
+ .nexus-cloud-app .step10-ai .step10-camera,.nexus-cloud-app .camera-box{height:clamp(210px,64vw,440px);min-height:0;width:100%;max-width:100%;border-radius:13px;overflow:hidden}
+ .nexus-cloud-app :is(.step10-camera,.camera-box,.nexus-qr-scanner-frame) video{width:100%;height:100%;object-fit:contain}
+ .nexus-cloud-app .step10-candidate>div{min-width:0;flex:1 1 140px;overflow-wrap:anywhere}
+ .nexus-cloud-app .step10-candidate{padding:12px}
+ .nexus-cloud-app .step10-enrollment-directory{padding:12px;min-width:0;overflow-x:auto}
+ .nexus-cloud-app .step10-enrollment-table{min-width:460px}
+ .nexus-cloud-app .nexus-qr-workspace{gap:14px}
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-control-row{grid-template-columns:minmax(0,1fr);gap:9px}
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-scanner-frame{height:clamp(190px,55vw,350px)}
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-card-box{min-height:0}
+ .nexus-cloud-app .nexus-qr-workspace .nexus-qr-filter-row label{max-width:100%;flex:1 1 145px;min-width:0}
+ .nexus-cloud-app .nexus-qr-actions label:not(.nexus-qr-upload){flex:1 1 100%;min-width:0;max-width:100%}
+ .nexus-cloud-app .nexus-qr-preview-grid{gap:12px}
+ .nexus-cloud-app .nexus-qr-preview button+button{margin-left:0}
+ .nexus-cloud-app .step8-print-area{padding:16px 8px;gap:14px}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-card{max-width:100%;height:auto;min-height:0;aspect-ratio:auto;overflow:visible}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-head{gap:8px;border-radius:15px 15px 0 0;flex-wrap:wrap;padding:11px 13px}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-inner{border-radius:0 0 15px 15px;padding:13px;min-width:0}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-top{gap:11px}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-photo{width:70px;height:86px;flex-shrink:0}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-bottom img{width:76px;height:76px;flex-shrink:0}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-fields>strong{font-size:16px;overflow-wrap:anywhere}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-bottom>div{min-width:0}
+ /* AI Studio and Knowledge Assistant. Fixed-height desktop composer is not used on mobile. */
+ .nexus-cloud-app .nxstudio{max-width:100%;border-radius:15px}
+ .nexus-cloud-app .nxstudio header,.nexus-cloud-app .nxstudio form,.nexus-cloud-app .nxfeed{padding:12px}
+ .nexus-cloud-app .nxfeed{height:clamp(260px,48vh,540px);min-height:0}
+ .nexus-cloud-app .nxstudio article{max-width:100%;padding:11px 12px;overflow-wrap:anywhere}
+ .nexus-cloud-app .nxstudio pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+ .nexus-cloud-app .nxstudio :is(.nxtools,header,.nxarchive>div){flex-wrap:wrap;gap:8px;min-width:0}
+ .nexus-cloud-app .nxstudio .nxtools label:first-of-type{margin-left:0}
+ .nexus-cloud-app .nxstudio .nxtools label{max-width:100%;min-width:0}
+ .nexus-cloud-app .nxstudio .nxsend{min-height:44px;margin-left:0}
+ .nexus-cloud-app .nxstudio button{min-height:42px;white-space:normal;font-size:13px}
+ .nexus-cloud-app .s360-toolbar label{min-width:0;max-width:100%}
+ .nexus-cloud-app .s360-toolbar select{min-width:0;width:100%;max-width:100%}
+ .nexus-cloud-app .s360-hero-actions button{min-height:44px}
+ .nexus-cloud-app .s360-grid{grid-template-columns:minmax(0,1fr)}
+ .nexus-cloud-app .s360-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nexus-cloud-app .s360-hero{padding:21px;gap:15px}
+ .nexus-cloud-app .s360-panel{padding:16px}
+ .nexus-cloud-app .s360-info{overflow-wrap:anywhere}
+ .nexus-cloud-app .toast{left:12px;right:12px;bottom:calc(15px + env(safe-area-inset-bottom));width:auto;max-width:calc(100vw - 24px);overflow-wrap:anywhere;align-items:flex-start;z-index:60}
+ .nexus-cloud-app .toast svg{flex-shrink:0}
+ /* Login and sign-up flows, including pending approvals. */
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell .step8-entry){padding:20px max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));min-height:100vh;min-height:100dvh;align-items:flex-start}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-portal{grid-template-columns:minmax(0,1fr);max-width:680px;width:100%;border-radius:20px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover{min-height:0;padding:24px 22px;gap:6px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover h1{font-size:24px;margin:10px 0 0;line-height:1.2}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover p{margin:0;font-size:13px;line-height:1.5}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover-foot{display:none}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover .step8-pill-row{margin:10px 0 0;gap:6px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover .step8-pill-row span{padding:6px 9px;font-size:11px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-auth-form{padding:20px;max-height:none;overflow:visible;min-width:0}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-auth-form>.step8-pill-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) :is(.btn,.mini-btn,.danger-btn){min-height:44px;white-space:normal;text-align:center;justify-content:center;font-size:13px;line-height:1.25}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;min-height:44px;max-width:100%}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) :is(input[type=checkbox],input[type=radio]){width:18px!important;height:18px;min-width:18px;accent-color:#ed7e20}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) input[type=file]{width:100%;max-width:100%;font-size:13px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-auth-form .form-grid{grid-template-columns:minmax(0,1fr)}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-pending{padding:20px;max-width:100%;overflow-wrap:anywhere}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .callout{font-size:12px;overflow-wrap:anywhere}
+}
+@media screen and (max-width:480px){
+ .nexus-cloud-app .topbar{gap:6px;min-height:62px;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left))}
+ .nexus-cloud-app .topbar .top-actions{gap:4px}
+ .nexus-cloud-app .topbar .mini-btn{min-width:42px;min-height:42px;padding:7px}
+ .nexus-cloud-app .topbar .nexus-mobile-title strong{font-size:13px}
+ .nexus-cloud-app .content{padding:14px max(10px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ .nexus-cloud-app .panel{padding:13px}
+ .nexus-cloud-app .hero{padding:20px 17px}
+ .nexus-cloud-app .metric{padding:12px}
+ .nexus-cloud-app .metric strong{font-size:23px}
+ .nexus-cloud-app .metrics{gap:8px}
+ .nexus-cloud-app .s360-hero{padding:16px}
+ .nexus-cloud-app .s360-hero-actions{width:100%;display:flex;flex-direction:row;flex-wrap:wrap}
+ .nexus-cloud-app .s360-hero-actions button{flex:1 1 130px}
+ .nexus-cloud-app .s360-toolbar label{flex:1 1 100%}
+ .nexus-cloud-app .s360-metric{padding:10px;gap:7px}
+ .nexus-cloud-app .s360-metric strong{font-size:22px}
+ .nexus-cloud-app .s360-metric-icon{padding:6px}
+ .nexus-cloud-app .s360-metric-icon svg{width:18px;height:18px}
+ .nexus-cloud-app .s360-attendance{gap:11px}
+ .nexus-cloud-app .s360-legend{min-width:120px}
+ .nexus-cloud-app .s360-list>div{gap:8px}
+ .nexus-cloud-app .s360-status{font-size:10px}
+ .nexus-cloud-app .step8-id-bottom{gap:8px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-auth-form{padding:16px}
+ :is(.nexus-cloud-auth,.nexus-cloud-auth-shell) .step8-cover{padding:18px}
+}
+@media screen and (max-width:340px){
+ .nexus-cloud-app .s360-metrics,.nexus-cloud-app .metrics{grid-template-columns:1fr}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-photo{width:58px;height:72px}
+ .nexus-cloud-app .cloud-original-print-area .step8-id-bottom img{width:65px;height:65px}
+}
+@media (prefers-reduced-motion:reduce){.nexus-cloud-app .sidebar{transition:none}}
